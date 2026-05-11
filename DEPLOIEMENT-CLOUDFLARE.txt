@@ -1,0 +1,16 @@
+CONFIGURATION CLOUDFLARE PAGES
+
+Framework preset :
+None
+
+Build command :
+npm run build
+
+Build output directory :
+/
+
+IMPORTANT :
+- Renommer votre fichier HTML principal en index.html
+- Placer index.html à la racine du projet
+- Push sur GitHub
+- Connecter le dépôt à Cloudflare Pages

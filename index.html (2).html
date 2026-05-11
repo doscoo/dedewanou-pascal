@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPD · Finagnon Pascal DEDEWANOU — Vidéaste & Production Audiovisuelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,900;1,400;1,700&family=Barlow+Condensed:wght@200;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --r:#FF2D00;--r2:#FF6340;--r3:rgba(255,45,0,.08);
+  --w:#F5EFE0;--w2:rgba(245,239,224,.75);--w3:rgba(245,239,224,.45);
+  --b:#070707;--b2:#0F0F0F;--b3:#161616;--b4:#1E1E1E;
+  --border:rgba(255,45,0,.18);--borderW:rgba(245,239,224,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--b);color:var(--w);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:var(--r)}
+
+/* ─ CURSOR ─ */
+#vf{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:none}
+#vf-inner{width:28px;height:28px;position:relative}
+#vf-inner::before,#vf-inner::after{content:'';position:absolute;background:var(--r);transition:opacity .2s}
+#vf-inner::before{width:1px;height:100%;left:50%}
+#vf-inner::after{width:100%;height:1px;top:50%}
+.vc{position:absolute;width:7px;height:7px;border-color:var(--r);border-style:solid;transition:all .25s}
+.vc.tl{top:-10px;left:-10px;border-width:1.5px 0 0 1.5px}
+.vc.tr{top:-10px;right:-10px;border-width:1.5px 1.5px 0 0}
+.vc.bl{bottom:-10px;left:-10px;border-width:0 0 1.5px 1.5px}
+.vc.br{bottom:-10px;right:-10px;border-width:0 1.5px 1.5px 0}
+body.act #vf-inner::before,body.act #vf-inner::after{background:var(--w)}
+body.act .vc{border-color:var(--w);transform:scale(1.6)}
+
+/* ─ PRELOADER ─ */
+#pre{position:fixed;inset:0;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+.sl{width:300px;height:200px;background:#111;border:2px solid #1e1e1e;position:relative;overflow:hidden}
+.sl-top{background:#1a1a1a;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.sl-stripes{display:flex;height:100%;width:100px}
+.sl-stripe{flex:1;background:var(--r)}.sl-stripe:nth-child(2n){background:#000}
+.sl-clap{position:absolute;top:0;left:0;right:0;height:52px;background:#222;border-bottom:2px solid #2e2e2e;transform-origin:top center;animation:sclap .22s .9s ease-in forwards}
+@keyframes sclap{to{transform:rotateX(-165deg)}}
+.sl-body{padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+.sl-row{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444}
+.sl-row span{color:var(--r)}
+.pre-name{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:8px;color:rgba(255,45,0,.5);text-transform:uppercase;opacity:0;animation:pfade .6s 1.4s forwards}
+.pre-fpd{font-family:'Bebas Neue',sans-serif;font-size:110px;letter-spacing:6px;color:var(--r);line-height:1;opacity:0;animation:pfade .5s 1.2s forwards}
+@keyframes pfade{to{opacity:1}}
+#pre.out{animation:pslide .7s .2s forwards}
+@keyframes pslide{to{transform:translateY(-100%);opacity:0}}
+
+/* ─ PROGRESS ─ */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--r);width:0;z-index:9998;transition:width .08s}
+
+/* ─ NAV ─ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:26px 60px;display:flex;justify-content:space-between;align-items:center;transition:all .4s;border-bottom:1px solid transparent}
+nav.stuck{background:rgba(7,7,7,.95);backdrop-filter:blur(20px);padding:16px 60px;border-bottom-color:rgba(255,45,0,.12)}
+.n-logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:6px;color:var(--r);text-decoration:none}
+.n-links{display:flex;gap:36px;list-style:none;align-items:center}
+.n-links a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--w3);text-decoration:none;transition:color .2s;position:relative}
+.n-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--r);transition:width .25s}
+.n-links a:hover{color:var(--w)}.n-links a:hover::after{width:100%}
+.n-cta{background:var(--r);color:#000!important;padding:10px 22px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;cursor:pointer;border:none;transition:background .2s!important}
+.n-cta::after{display:none!important}.n-cta:hover{background:var(--r2)!important;color:#000!important}
+
+/* ─ HERO ─ */
+#hero{height:100vh;min-height:700px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 60px 70px;overflow:hidden}
+canvas#hc{position:absolute;inset:0;z-index:0}
+.h-grad{position:absolute;inset:0;background:radial-gradient(ellipse 90% 80% at 65% 35%,rgba(255,45,0,.06),transparent 55%),linear-gradient(to top,rgba(7,7,7,1) 0%,rgba(7,7,7,.4) 40%,transparent 70%);z-index:1}
+.h-tape{position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--r) 0,var(--r) 38px,#000 38px,#000 56px);z-index:2}
+.h-tape.bot{top:auto;bottom:0}
+.h-content{position:relative;z-index:3;max-width:900px}
+.h-eye{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--r);margin-bottom:18px;display:flex;align-items:center;gap:14px;opacity:0;animation:rUp .6s .9s forwards}
+.h-eye::before{content:'';width:48px;height:1px;background:var(--r)}
+.h-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,45,0,.12);border:1px solid var(--border);padding:5px 14px;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--r);margin-bottom:20px;opacity:0;animation:rUp .6s .7s forwards}
+.h-badge::before{content:'';width:6px;height:6px;background:var(--r);border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1.hn{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,12vw,175px);line-height:.87;letter-spacing:2px;overflow:hidden}
+.hn-l{display:block;transform:translateY(110%);opacity:0;animation:slideUp .9s forwards cubic-bezier(.16,1,.3,1)}
+.hn-l:nth-child(1){animation-delay:.5s}
+.hn-l:nth-child(2){animation-delay:.65s}
+.hn-l:nth-child(3){animation-delay:.78s;color:var(--r);font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(55px,9vw,130px)}
+.h-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,1.6vw,18px);letter-spacing:7px;text-transform:uppercase;color:var(--w3);margin-top:20px;margin-bottom:44px;opacity:0;animation:rUp .6s 1.1s forwards}
+.h-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:rUp .6s 1.3s forwards}
+.h-info{position:absolute;right:60px;bottom:70px;z-index:3;text-align:right;opacity:0;animation:rUp .6s 1.5s forwards}
+.h-info-item{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--w3);line-height:2.5}
+.h-info-item strong{color:var(--w);font-size:13px;font-weight:600}
+.h-scroll{position:absolute;left:60px;bottom:70px;z-index:3;display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--w3);opacity:0;animation:rUp .6s 1.6s forwards}
+.h-scroll-line{width:50px;height:1px;background:linear-gradient(90deg,var(--r),transparent);animation:scr 1.8s infinite}
+@keyframes scr{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes rUp{to{opacity:1}}
+@keyframes slideUp{to{transform:translateY(0);opacity:1}}
+
+/* ─ BUTTONS ─ */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:all .2s;padding:15px 34px;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.06);opacity:0;transition:opacity .2s}
+.btn:hover::before{opacity:1}.btn:hover{transform:translateY(-2px)}
+.btn-r{background:var(--r);color:#000}.btn-r:hover{box-shadow:0 8px 28px rgba(255,45,0,.4)}
+.btn-g{background:transparent;border:1px solid rgba(245,239,224,.2);color:var(--w)}.btn-g:hover{border-color:var(--r);color:var(--r)}
+
+/* ─ MARQUEE ─ */
+.mq{overflow:hidden;background:var(--r);padding:11px 0}
+.mq-t{display:flex;white-space:nowrap;animation:mq 22s linear infinite}
+.mq-t span{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:5px;color:#000;padding:0 36px}
+.mq-t .dot{color:rgba(0,0,0,.3)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─ STATS BAR ─ */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--b2);border-bottom:1px solid var(--borderW)}
+.sb-item{padding:36px 40px;border-right:1px solid var(--borderW);position:relative;overflow:hidden}
+.sb-item:last-child{border-right:none}
+.sb-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--r);transition:width .4s}
+.sb-item:hover::after{width:100%}
+.sb-n{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,6vw,80px);line-height:1;color:var(--r);display:block}
+.sb-l{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--w3);margin-top:4px;display:block}
+
+/* ─ ABOUT ─ */
+#about{padding:130px 60px;background:var(--b);display:grid;grid-template-columns:1.1fr 1fr;gap:100px;align-items:center;position:relative;overflow:hidden}
+#about::after{content:'';position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--r),transparent);opacity:.15}
+.a-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--r);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.a-tag::before{content:'';width:28px;height:1px;background:var(--r)}
+h2.bh{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,7.5vw,105px);line-height:.9;letter-spacing:2px;margin-bottom:40px}
+h2.bh em{font-family:'Playfair Display',serif;font-style:italic;color:var(--r);font-size:.92em}
+.a-bio{font-size:15px;line-height:1.9;color:var(--w2);margin-bottom:20px}
+.a-bio strong{color:var(--w);font-weight:500}
+.a-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border:1px solid rgba(245,239,224,.13);color:var(--w3);transition:all .2s;cursor:default}
+.chip:hover{border-color:var(--r);color:var(--r);background:var(--r3)}
+.a-right{display:flex;flex-direction:column;gap:0}
+.a-quote-card{background:var(--b3);border:1px solid var(--borderW);border-top:3px solid var(--r);padding:44px;position:relative}
+.a-quote-card blockquote{font-family:'Playfair Display',serif;font-size:17px;line-height:1.85;color:var(--w2);font-style:italic;margin-bottom:28px}
+.a-quote-card blockquote span{color:var(--r);font-style:normal;font-weight:700}
+.a-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--borderW);padding-top:20px}
+.a-loc{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--w3)}
+.a-avail{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:7px}
+.a-avail::before{content:'';width:5px;height:5px;background:var(--r);border-radius:50%;animation:blink 1.5s infinite}
+.a-contact-box{background:var(--b4);padding:28px 44px;border:1px solid var(--borderW);border-top:none;margin-top:0}
+.a-contact-box a{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;color:var(--w2);text-decoration:none;margin-bottom:6px;transition:color .2s}
+.a-contact-box a:hover{color:var(--r)}
+
+/* ─ SERVICES ─ */
+#services{padding:0 60px 130px;background:var(--b)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--borderW);margin-top:60px}
+.svc{padding:50px 38px;position:relative;overflow:hidden;transition:background .3s;border-right:1px solid var(--borderW)}
+.svc:last-child{border-right:none}
+.svc:hover{background:var(--b2)}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.svc-icon{font-size:28px}
+.svc-n{font-family:'Bebas Neue',sans-serif;font-size:50px;color:rgba(255,45,0,.1);line-height:1}
+.svc-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.svc-desc{font-size:13px;line-height:1.85;color:var(--w3)}
+.svc::after{content:'';position:absolute;bottom:0;left:0;right:100%;height:2px;background:var(--r);transition:right .45s cubic-bezier(.16,1,.3,1)}
+.svc:hover::after{right:0}
+
+/* ─ SKILLS ─ */
+#skills{padding:130px 60px;background:var(--b2);display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.sk-item{margin-bottom:30px}
+.sk-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sk-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--w)}
+.sk-pct{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--r)}
+.sk-track{height:1px;background:rgba(245,239,224,.08)}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--r),var(--r2));width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.tools-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.tool{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;background:var(--b3);color:var(--w3);transition:all .2s;border:1px solid transparent}
+.tool:hover{border-color:var(--r);color:var(--r);background:var(--r3)}
+.lang-row{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.lang-n{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;min-width:80px;color:var(--w)}
+.lang-tr{flex:1;height:1px;background:rgba(245,239,224,.08)}
+.lang-f{height:100%;background:linear-gradient(90deg,var(--r),var(--r2))}
+.lang-lv{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;color:var(--w3);min-width:90px;text-align:right}
+
+/* ─ EXPERIENCE ─ */
+#experience{padding:130px 60px;background:var(--b);position:relative;overflow:hidden}
+#experience::before{content:'PARCOURS';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,10vw,140px);color:rgba(255,45,0,.025);bottom:40px;right:60px;letter-spacing:10px;pointer-events:none;white-space:nowrap}
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px}
+.xp-card{background:var(--b2);padding:50px 46px;position:relative;overflow:hidden;transition:background .3s}
+.xp-card:hover{background:var(--b3)}
+.xp-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--r);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.xp-card:hover::before{transform:scaleY(1)}
+.xp-yr{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--r);background:var(--r3);border:1px solid var(--border);padding:4px 12px;margin-bottom:18px}
+.xp-role{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;line-height:1.25;color:var(--w)}
+.xp-org{font-size:12px;color:var(--r2);margin-bottom:22px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.xp-tasks{list-style:none;display:flex;flex-direction:column;gap:9px}
+.xp-tasks li{font-size:13px;color:var(--w2);padding-left:18px;position:relative;line-height:1.65}
+.xp-tasks li::before{content:'▸';position:absolute;left:0;color:var(--r);font-size:11px;top:1px}
+.xp-cta{background:var(--b2);padding:50px 46px;display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--r);background:rgba(255,45,0,.04)}
+.xp-cta-n{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,12vw,140px);line-height:1;color:rgba(255,45,0,.15)}
+.xp-cta-txt{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;color:var(--w3);line-height:1.7;margin-top:12px}
+
+/* ─ VIDEOS ─ */
+#videos{padding:130px 60px;background:var(--b2)}
+.vid-intro{font-size:15px;line-height:1.8;color:var(--w3);max-width:520px;margin-bottom:56px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.vc-wrap{position:relative;overflow:hidden;background:var(--b3);display:block;text-decoration:none;aspect-ratio:16/9}
+.vc-wrap.tall{aspect-ratio:9/16;grid-row:span 2}
+.vc-thumb{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform .55s}
+.vc-wrap:hover .vc-thumb{transform:scale(1)}
+.vc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,7,.95) 0%,rgba(7,7,7,.2) 50%,transparent 100%);transition:opacity .3s}
+.vc-wrap:hover .vc-ov{opacity:.6}
+.vc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.7);width:52px;height:52px;border:1.5px solid rgba(255,45,0,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .3s;background:rgba(255,45,0,.15)}
+.vc-play::after{content:'';border-style:solid;border-width:8px 0 8px 14px;border-color:transparent transparent transparent var(--r);margin-left:3px}
+.vc-wrap:hover .vc-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.vc-info{position:absolute;bottom:0;left:0;right:0;padding:16px 18px}
+.vc-plat{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--r2);margin-bottom:4px}
+.vc-title{font-size:12px;color:rgba(245,239,224,.9);font-weight:400;line-height:1.3}
+.vc-n{position:absolute;top:12px;right:14px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(255,45,0,.2)}
+/* Facebook row */
+.fb-row{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px}
+.fb-tile{aspect-ratio:1;background:var(--b3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;border:1px solid transparent;transition:all .2s;position:relative;overflow:hidden}
+.fb-tile::before{content:'';position:absolute;inset:0;background:var(--r3);opacity:0;transition:opacity .2s}
+.fb-tile:hover::before{opacity:1}.fb-tile:hover{border-color:rgba(255,45,0,.25)}
+.fb-icon{font-size:20px;opacity:.5;transition:opacity .2s;position:relative;z-index:1}.fb-tile:hover .fb-icon{opacity:.9}
+.fb-n{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:2px;color:rgba(255,45,0,.5);transition:color .2s;position:relative;z-index:1}.fb-tile:hover .fb-n{color:var(--r)}
+
+/* ─ GRAPHISME ─ */
+#graphisme{padding:130px 60px;background:var(--b)}
+.gfx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px}
+.gfx{background:var(--b2);padding:36px 28px;position:relative;overflow:hidden;transition:background .3s;border:1px solid transparent}
+.gfx:hover{background:var(--b3);border-color:rgba(255,45,0,.15)}
+.gfx-type{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--r);margin-bottom:14px}
+.gfx-icon{font-size:30px;margin-bottom:16px;display:block}
+.gfx-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;color:var(--w)}
+.gfx-client{font-size:12px;color:var(--w3);line-height:1.5}
+.gfx-accent{font-size:10px;color:var(--r);margin-top:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.gfx-num{position:absolute;bottom:14px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:46px;color:rgba(255,45,0,.06)}
+
+/* ─ EDUCATION ─ */
+#education{padding:130px 60px;background:var(--b2)}
+.edu-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border:1px solid var(--borderW)}
+.edu-item{padding:50px 44px;position:relative;overflow:hidden;transition:background .3s;border-right:1px solid var(--borderW)}
+.edu-item:last-child{border-right:none}
+.edu-item:hover{background:var(--b3)}
+.edu-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.edu-item:hover::after{transform:scaleX(1)}
+.edu-yr{font-family:'Bebas Neue',sans-serif;font-size:70px;line-height:1;color:rgba(255,45,0,.07);margin-bottom:16px}
+.edu-deg{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;line-height:1.3;color:var(--w)}
+.edu-school{font-size:13px;color:var(--w3);line-height:1.6}
+.edu-badge{margin-top:16px;display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:var(--r3);color:var(--r);padding:5px 12px;border:1px solid var(--border)}
+
+/* ─ TESTIMONIALS ─ */
+#testi{padding:130px 60px;background:var(--b)}
+.testi-intro{font-size:15px;color:var(--w3);max-width:500px;margin-bottom:60px;line-height:1.8;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tc{background:var(--b2);border:1px solid rgba(255,255,255,.07);border-top:2px solid var(--r);padding:36px;display:flex;flex-direction:column;gap:0;transition:background .25s,transform .25s}
+.tc:hover{background:var(--b3);transform:translateY(-4px)}
+.tc-stars{display:flex;gap:4px;margin-bottom:20px}
+.star{width:11px;height:11px;background:var(--r);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tc-q{font-size:14px;line-height:1.8;color:rgba(245,239,224,.8);font-style:italic;font-family:'Playfair Display',serif;margin-bottom:28px;flex:1}
+.tc-q em{color:var(--w);font-style:normal;font-weight:700}
+.tc-div{width:28px;height:1px;background:var(--r);opacity:.5;margin-bottom:20px}
+.tc-auth{display:flex;align-items:center;gap:14px}
+.tc-av{width:40px;height:40px;min-width:40px;background:var(--r3);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--r)}
+.tc-name{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--w);margin-bottom:2px}
+.tc-role{font-size:11px;letter-spacing:1px;color:var(--r);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+.tc-org{font-size:11px;color:var(--w3);margin-top:2px;font-family:'Barlow Condensed',sans-serif}
+
+/* ─ CONTACT ─ */
+#contact{padding:130px 60px;background:var(--b2);position:relative;overflow:hidden}
+#contact::before{content:'FPD';font-family:'Bebas Neue',sans-serif;font-size:clamp(100px,22vw,320px);color:rgba(255,45,0,.03);position:absolute;right:-20px;bottom:-20px;letter-spacing:10px;pointer-events:none;line-height:1}
+.c-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:60px}
+.c-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,8vw,115px);line-height:.9;letter-spacing:2px}
+.c-headline a{color:var(--r);text-decoration:none;display:block;transition:color .2s}.c-headline a:hover{color:var(--r2)}
+.c-sub{font-size:15px;color:var(--w3);line-height:1.8;margin-bottom:32px;font-family:'Barlow'}
+.c-direct{display:flex;flex-direction:column;gap:14px}
+.c-link{display:flex;align-items:center;gap:16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:1px;color:var(--w2);text-decoration:none;padding:16px 24px;background:var(--b3);border:1px solid var(--borderW);transition:all .2s}
+.c-link:hover{border-color:var(--r);color:var(--r);background:var(--r3)}
+.c-link-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--r);display:block;margin-bottom:2px;font-family:'Barlow Condensed',sans-serif}
+.c-items{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.04)}
+.ci{background:var(--b);padding:30px 32px;text-decoration:none;transition:background .2s;position:relative}
+.ci::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.ci:hover{background:var(--b3)}.ci:hover::after{transform:scaleX(1)}
+.ci-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--r);margin-bottom:8px}
+.ci-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.5px;color:var(--w2)}
+
+/* ─ FOOTER ─ */
+footer{background:var(--r);padding:22px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.f-brand{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:6px;color:#000}
+.f-copy{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.5px;color:rgba(0,0,0,.65)}
+.f-nav{display:flex;gap:26px;list-style:none}.f-nav a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.55);text-decoration:none;transition:color .2s}.f-nav a:hover{color:#000}
+
+/* ─ FLOAT DL ─ */
+#fdl{position:fixed;bottom:32px;right:32px;z-index:600;display:flex;align-items:center;gap:10px;background:var(--r);color:#000;padding:13px 24px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;cursor:pointer;border:none;box-shadow:0 8px 30px rgba(255,45,0,.35);transition:all .3s}
+#fdl:hover{transform:skewX(-4deg) translateY(-2px);box-shadow:0 14px 38px rgba(255,45,0,.5)}
+#fdl svg{width:13px;height:13px;flex-shrink:0}
+
+/* ─ REVEAL ─ */
+.r{opacity:0;transform:translateY(38px);transition:opacity .7s,transform .7s}
+.r.in{opacity:1;transform:none}
+.r.rl{transform:translateX(-38px)}.r.rr{transform:translateX(38px)}
+.r.rl.in,.r.rr.in{transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ─ RESPONSIVE ─ */
+@media(max-width:960px){
+  nav{padding:18px 24px}nav.stuck{padding:14px 24px}.n-links{display:none}
+  #hero{padding:0 24px 60px}
+  #about,#skills,.c-top{grid-template-columns:1fr;gap:50px}
+  section{padding-left:24px!important;padding-right:24px!important}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .svc-grid,.xp-grid,.gfx-grid,.edu-row,.testi-grid{grid-template-columns:1fr}
+  .svc{border-right:none;border-bottom:1px solid var(--borderW)}.svc:last-child{border-bottom:none}
+  .edu-item{border-right:none;border-bottom:1px solid var(--borderW)}.edu-item:last-child{border-bottom:none}
+  .vid-grid{grid-template-columns:1fr 1fr}.vc-wrap.tall{grid-row:span 1;aspect-ratio:16/9}
+  .fb-row{grid-template-columns:repeat(4,1fr)}
+  .c-items{grid-template-columns:1fr 1fr}
+  footer{padding:20px 24px;flex-direction:column;text-align:center}
+  #fdl{bottom:16px;right:16px;padding:11px 18px;font-size:10px}
+}
+@media(max-width:600px){
+  .vid-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .fb-row{grid-template-columns:repeat(3,1fr)}
+  .c-items{grid-template-columns:1fr}
+  .a-right{gap:0}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<div id="vf"><div id="vf-inner"><div class="vc tl"></div><div class="vc tr"></div><div class="vc bl"></div><div class="vc br"></div></div></div>
+
+<!-- PRELOADER -->
+<div id="pre">
+  <div class="sl">
+    <div class="sl-top">
+      <div class="sl-stripes"><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div><div class="sl-stripe"></div></div>
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:#444;text-transform:uppercase">FPD Studio · 2025</span>
+    </div>
+    <div class="sl-clap"></div>
+    <div class="sl-body">
+      <div class="sl-row">Production <span>FPD Studio</span></div>
+      <div class="sl-row">Réalisateur <span>Pascal DEDEWANOU</span></div>
+      <div class="sl-row">Lieu <span>Porto-Novo · Bénin</span></div>
+      <div class="sl-row">Format <span>Audiovisuel · Digital</span></div>
+    </div>
+  </div>
+  <div class="pre-fpd">FPD</div>
+  <div class="pre-name">Finagnon Pascal DEDEWANOU</div>
+</div>
+
+<button id="fdl" onclick="dlPortfolio()" title="Télécharger le portfolio">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Télécharger
+</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="n-logo">FPD</a>
+  <ul class="n-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#videos">Portfolio</a></li>
+    <li><a href="#testi">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="n-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Collaborer →</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hc"></canvas>
+  <div class="h-grad"></div>
+  <div class="h-tape"></div>
+  <div class="h-tape bot"></div>
+  <div class="h-content">
+    <div class="h-badge">● Disponible pour missions</div>
+    <div class="h-eye">Vidéaste · Porto-Novo, Bénin · 7 ans d'expérience</div>
+    <h1 class="hn">
+      <span class="hn-l">Finagnon</span>
+      <span class="hn-l">Pascal</span>
+      <span class="hn-l">DEDEWANOU</span>
+    </h1>
+    <p class="h-sub">Vidéaste &amp; Chargé de Production Audiovisuelle</p>
+    <div class="h-btns">
+      <a href="#videos" class="btn btn-r">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21"/></svg>
+        Voir mes réalisations
+      </a>
+      <a href="mailto:dedewanou@gmail.com" class="btn btn-g">Me contacter</a>
+    </div>
+  </div>
+  <div class="h-info">
+    <div class="h-info-item"><strong>dedewanou@gmail.com</strong></div>
+    <div class="h-info-item"><strong>+229 01 96 10 62 46</strong></div>
+    <div class="h-info-item">Gbodjè · Porto-Novo 🇧🇯</div>
+  </div>
+  <div class="h-scroll"><div class="h-scroll-line"></div>Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-t">
+    <span>Captation Vidéo</span><span class="dot">·</span><span>Montage & Post-production</span><span class="dot">·</span><span>Design Graphique</span><span class="dot">·</span><span>Storytelling Visuel</span><span class="dot">·</span><span>Stratégie Digitale</span><span class="dot">·</span><span>WordPress</span><span class="dot">·</span><span>Porto-Novo · Bénin</span><span class="dot">·</span>
+    <span>Captation Vidéo</span><span class="dot">·</span><span>Montage & Post-production</span><span class="dot">·</span><span>Design Graphique</span><span class="dot">·</span><span>Storytelling Visuel</span><span class="dot">·</span><span>Stratégie Digitale</span><span class="dot">·</span><span>WordPress</span><span class="dot">·</span><span>Porto-Novo · Bénin</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="sb-item r d1"><span class="sb-n" data-count="7">0+</span><span class="sb-l">Années d'expérience</span></div>
+  <div class="sb-item r d2"><span class="sb-n" data-count="20">0+</span><span class="sb-l">Productions vidéo</span></div>
+  <div class="sb-item r d3"><span class="sb-n" data-count="10">0+</span><span class="sb-l">Projets livrés</span></div>
+  <div class="sb-item r d4"><span class="sb-n" data-count="3">0+</span><span class="sb-l">Structures partenaires</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="r rl">
+    <div class="a-tag">À propos · 01</div>
+    <h2 class="bh">Raconter<br>par <em>l'image</em></h2>
+    <p class="a-bio">Professionnel de la communication visuelle basé à <strong>Porto-Novo, Bénin</strong>, je conçois et réalise des contenus audiovisuels à fort impact pour des institutions, projets culturels et organisations africaines et internationales.</p>
+    <p class="a-bio">Mon approche unit <strong>rigueur technique</strong> et <strong>sens du storytelling</strong> : chaque production est un récit soigneusement adapté à son support et à son audience. De la captation terrain à la diffusion multi-formats, j'accompagne chaque projet dans toutes ses dimensions créatives.</p>
+    <div class="a-chips">
+      <span class="chip">Adobe Premiere Pro</span><span class="chip">CapCut</span><span class="chip">Photoshop</span>
+      <span class="chip">Illustrator</span><span class="chip">WordPress</span><span class="chip">Storytelling</span><span class="chip">Réseaux sociaux</span>
+    </div>
+  </div>
+  <div class="a-right r rr">
+    <div class="a-quote-card">
+      <blockquote>"De la captation au montage final, je crée des contenus vidéo à <span>forte valeur stratégique</span> — avec une attention particulière à l'impact visuel, à la narration et à la performance des contenus."</blockquote>
+      <div class="a-meta">
+        <span class="a-loc">📍 Gbodjè, Porto-Novo — Bénin</span>
+        <span class="a-avail">Disponible · Freelance</span>
+      </div>
+    </div>
+    <div class="a-contact-box">
+      <a href="mailto:dedewanou@gmail.com">✉ dedewanou@gmail.com</a>
+      <a href="tel:+2290196106246">📞 +229 01 96 10 62 46</a>
+      <a href="tel:+2290198262942">💬 +229 01 98 26 29 42 (WhatsApp)</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="r"><div class="a-tag">Services · 02</div><h2 class="bh" style="margin-bottom:0">Ce que<br>je <em>fais</em></h2></div>
+  <div class="svc-grid">
+    <div class="svc r d1"><div class="svc-top"><div class="svc-icon">🎬</div><div class="svc-n">01</div></div><div class="svc-title">Captation Vidéo</div><p class="svc-desc">Tournage d'événements culturels, interviews et documentaires terrain. Sens aigu du cadre, de la lumière et du mouvement.</p></div>
+    <div class="svc r d2"><div class="svc-top"><div class="svc-icon">✂️</div><div class="svc-n">02</div></div><div class="svc-title">Montage & Post-prod</div><p class="svc-desc">Adobe Premiere Pro & CapCut. Étalonnage colorimétrique, motion design, effets sonores, habillage graphique.</p></div>
+    <div class="svc r d3"><div class="svc-top"><div class="svc-icon">🎨</div><div class="svc-n">03</div></div><div class="svc-title">Design Graphique</div><p class="svc-desc">Logos, chartes graphiques, flyers, bannières et supports de communication print & digital.</p></div>
+    <div class="svc r d4"><div class="svc-top"><div class="svc-icon">📡</div><div class="svc-n">04</div></div><div class="svc-title">Stratégie Digitale</div><p class="svc-desc">Gestion réseaux sociaux, rédaction SEO, WordPress et analyse de performance des contenus.</p></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="r">
+    <div class="a-tag">Compétences · 03</div>
+    <h2 class="bh">Maîtrise<br><em>technique</em></h2>
+    <div id="sk-bars">
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">Montage Vidéo</span><span class="sk-pct">92</span></div><div class="sk-track"><div class="sk-fill" data-w="92"></div></div></div>
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">Captation Terrain</span><span class="sk-pct">88</span></div><div class="sk-track"><div class="sk-fill" data-w="88"></div></div></div>
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">Design Graphique</span><span class="sk-pct">82</span></div><div class="sk-track"><div class="sk-fill" data-w="82"></div></div></div>
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">Gestion Réseaux Sociaux</span><span class="sk-pct">85</span></div><div class="sk-track"><div class="sk-fill" data-w="85"></div></div></div>
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">Rédaction Web / SEO</span><span class="sk-pct">75</span></div><div class="sk-track"><div class="sk-fill" data-w="75"></div></div></div>
+      <div class="sk-item"><div class="sk-head"><span class="sk-name">WordPress</span><span class="sk-pct">78</span></div><div class="sk-track"><div class="sk-fill" data-w="78"></div></div></div>
+    </div>
+    <div class="tools-wrap">
+      <div class="tool">Adobe Premiere Pro</div><div class="tool">Photoshop</div><div class="tool">Illustrator</div>
+      <div class="tool">CapCut</div><div class="tool">WordPress</div><div class="tool">Pack Office</div>
+    </div>
+  </div>
+  <div class="r rr">
+    <div class="a-tag">Langues & Intérêts</div>
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:2px;margin-bottom:36px;margin-top:14px">Langues</h3>
+    <div class="lang-row"><span class="lang-n">Français</span><div class="lang-tr"><div class="lang-f" style="width:95%"></div></div><span class="lang-lv">Courant</span></div>
+    <div class="lang-row"><span class="lang-n">Anglais</span><div class="lang-tr"><div class="lang-f" style="width:45%"></div></div><span class="lang-lv">Intermédiaire</span></div>
+    <div style="margin-top:52px"><div class="a-tag">Centres d'intérêt</div>
+      <div class="a-chips" style="margin-top:18px">
+        <span class="chip">📸 Photographie</span><span class="chip">✈️ Voyages</span><span class="chip">🏀 Basket-ball</span><span class="chip">💡 Culture digitale</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="r"><div class="a-tag">Parcours · 04</div><h2 class="bh">Mon histoire<br>en <em>images</em></h2></div>
+  <div class="xp-grid">
+    <div class="xp-card r d1">
+      <div class="xp-yr">2025 — Présent</div>
+      <div class="xp-role">Assistant Communication & Production Audiovisuelle</div>
+      <div class="xp-org">Projet AGEP · Festival Porto-Nomad · OUADADA-BENIN</div>
+      <ul class="xp-tasks">
+        <li>Réalisation de contenus vidéo pour événements culturels</li>
+        <li>Captation terrain : festivals et activités pédagogiques</li>
+        <li>Montage et diffusion sur supports digitaux</li>
+        <li>Contribution à la stratégie visuelle des projets</li>
+      </ul>
+    </div>
+    <div class="xp-card r d2">
+      <div class="xp-yr">2017 — 2024</div>
+      <div class="xp-role">Chargé Communication & Production Multimédia</div>
+      <div class="xp-org">Agence Mille Façons & Ass. Théâtre d'Afrique</div>
+      <ul class="xp-tasks">
+        <li>Production de contenus audiovisuels promotionnels</li>
+        <li>Montage vidéo et création de supports visuels</li>
+        <li>Gestion des réseaux sociaux et diffusion de contenus</li>
+        <li>Couverture médiatique d'événements culturels</li>
+      </ul>
+    </div>
+    <div class="xp-card r d3">
+      <div class="xp-yr">2021 — 2025</div>
+      <div class="xp-role">Responsable Suivi & Évaluation — Bénévole</div>
+      <div class="xp-org">ABPEET-BÉNIN</div>
+      <ul class="xp-tasks">
+        <li>Production de contenus de valorisation de projets</li>
+        <li>Documentation audiovisuelle des activités associatives</li>
+        <li>Rédaction de rapports d'activités</li>
+      </ul>
+    </div>
+    <div class="xp-cta r d4">
+      <div class="xp-cta-n">7+</div>
+      <div class="xp-cta-txt">Années cumulées en production audiovisuelle, communication digitale et couverture événementielle au Bénin et en Afrique de l'Ouest.</div>
+      <div style="margin-top:28px"><a href="#contact" class="btn btn-r" style="display:inline-flex">Collaborer →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="r">
+    <div class="a-tag">Portfolio Vidéo · 05</div>
+    <h2 class="bh">Mes<br><em>réalisations</em></h2>
+    <p class="vid-intro">Cliquez sur n'importe quelle production pour la voir directement. YouTube · Facebook · Reels.</p>
+  </div>
+
+  <!-- YouTube grid -->
+  <div class="vid-grid r">
+    <a href="https://youtu.be/AhPPwgA2zac" target="_blank" rel="noopener" class="vc-wrap tall">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/AhPPwgA2zac/maxresdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div>
+      <div class="vc-n">01</div>
+      <div class="vc-info"><div class="vc-plat">YouTube · Production vedette</div><div class="vc-title">Réalisation audiovisuelle #1</div></div>
+    </a>
+    <a href="https://youtu.be/LaRJK7ddyQc" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/LaRJK7ddyQc/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">02</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #2</div></div>
+    </a>
+    <a href="https://youtu.be/sJ3ae5luUOY" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/sJ3ae5luUOY/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">03</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #3</div></div>
+    </a>
+    <a href="https://youtu.be/W6EHx_yXBIc" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/W6EHx_yXBIc/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">04</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #4</div></div>
+    </a>
+    <a href="https://youtu.be/KxwZThbMpJ4" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/KxwZThbMpJ4/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">05</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #5</div></div>
+    </a>
+    <a href="https://youtu.be/jGlaabM5Xng" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/jGlaabM5Xng/maxresdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">06</div>
+      <div class="vc-info"><div class="vc-plat">YouTube · Événement</div><div class="vc-title">Couverture événementielle</div></div>
+    </a>
+    <a href="https://youtu.be/1pGvrr_mSSE" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/1pGvrr_mSSE/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">07</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #7</div></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=G51QWE1LM28" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/G51QWE1LM28/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">08</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #8</div></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=hvF0h7FUtEM" target="_blank" rel="noopener" class="vc-wrap">
+      <div class="vc-thumb" style="background-image:url('https://img.youtube.com/vi/hvF0h7FUtEM/hqdefault.jpg')"></div>
+      <div class="vc-ov"></div><div class="vc-play"></div><div class="vc-n">09</div>
+      <div class="vc-info"><div class="vc-plat">YouTube</div><div class="vc-title">Production #9</div></div>
+    </a>
+  </div>
+
+  <!-- Facebook row -->
+  <div class="fb-row r">
+    <a href="https://www.facebook.com/share/v/17XKxsmpUi/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 01</span></a>
+    <a href="https://www.facebook.com/share/v/1Bk3r3DWar/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 02</span></a>
+    <a href="https://www.facebook.com/share/v/1ACRuWDTYa/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 03</span></a>
+    <a href="https://www.facebook.com/share/v/14SAg9Jewtf/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 04</span></a>
+    <a href="https://www.facebook.com/share/v/178PdK7pR6/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 05</span></a>
+    <a href="https://www.facebook.com/share/v/1Ko6c8mHt2/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 06</span></a>
+    <a href="https://www.facebook.com/share/v/1Cp41pLTJx/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 07</span></a>
+    <a href="https://www.facebook.com/share/v/1GJhmavSpy/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 08</span></a>
+    <a href="https://www.facebook.com/share/v/1BtQb7BzXi/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 09</span></a>
+    <a href="https://www.facebook.com/share/v/1C6Vt76u8A/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 10</span></a>
+    <a href="https://www.facebook.com/share/v/1Dp3FNZpL9/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">◈</span><span class="fb-n">REEL 1</span></a>
+    <a href="https://www.facebook.com/reel/414055484653920" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">◈</span><span class="fb-n">REEL 2</span></a>
+    <a href="https://www.facebook.com/share/v/1KX3D9sTHB/" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">▶</span><span class="fb-n">FB 11</span></a>
+    <a href="https://www.facebook.com/reel/799670688704201" target="_blank" rel="noopener" class="fb-tile"><span class="fb-icon">◈</span><span class="fb-n">REEL 3</span></a>
+  </div>
+</section>
+
+<!-- GRAPHISME -->
+<section id="graphisme">
+  <div class="r"><div class="a-tag">Design & Identité · 06</div><h2 class="bh">Identité<br><em>visuelle</em></h2></div>
+  <div class="gfx-grid">
+    <div class="gfx r d1"><div class="gfx-num">01</div><div class="gfx-type">Logo · Identité</div><span class="gfx-icon">🎯</span><div class="gfx-name">Bénin Découverte</div><div class="gfx-client">Tourisme · Culture</div><div class="gfx-accent">8 variantes de logo</div></div>
+    <div class="gfx r d2"><div class="gfx-num">02</div><div class="gfx-type">Logo · Packaging</div><span class="gfx-icon">🟥</span><div class="gfx-name">Redbox Business Africa</div><div class="gfx-client">Services administratifs</div><div class="gfx-accent">Logo + Déclinaison canette</div></div>
+    <div class="gfx r d3"><div class="gfx-num">03</div><div class="gfx-type">Flyer · Communication</div><span class="gfx-icon">✈️</span><div class="gfx-name">Agence Mille Façons</div><div class="gfx-client">Visa Schengen · Immigration</div><div class="gfx-accent">Campagne print & digital</div></div>
+    <div class="gfx r d4"><div class="gfx-num">04</div><div class="gfx-type">Label · Packaging</div><span class="gfx-icon">🥜</span><div class="gfx-name">Les Délices d'Adjiman</div><div class="gfx-client">Pâte d'arachide naturelle</div><div class="gfx-accent">Label produit alimentaire</div></div>
+    <div class="gfx r d1"><div class="gfx-num">05</div><div class="gfx-type">Logo · Cosmétique</div><span class="gfx-icon">💆</span><div class="gfx-name">Sènami</div><div class="gfx-client">Huile naturelle de traitement</div><div class="gfx-accent">Identité visuelle complète</div></div>
+    <div class="gfx r d2"><div class="gfx-num">06</div><div class="gfx-type">Affiche · Formation</div><span class="gfx-icon">🖥️</span><div class="gfx-name">NAPEB WordPress</div><div class="gfx-client">Formation intensive 4 semaines</div><div class="gfx-accent">Porto-Novo, 2023</div></div>
+    <div class="gfx r d3"><div class="gfx-num">07</div><div class="gfx-type">Flyer · Événement</div><span class="gfx-icon">🏛️</span><div class="gfx-name">ABPEET — Excursion</div><div class="gfx-client">Patrimoine historique du Bénin</div><div class="gfx-accent">Palais Royal, 2021</div></div>
+    <div class="gfx r d4"><div class="gfx-num">08</div><div class="gfx-type">Article · Rédaction Web</div><span class="gfx-icon">✍️</span><div class="gfx-name">Portfolio Rédaction SEO</div><div class="gfx-client">Tanzanie, mariage, bougies bio</div><div class="gfx-accent">Articles optimisés SEO</div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="r"><div class="a-tag">Formation · 07</div><h2 class="bh">Les bases de<br>mon <em>expertise</em></h2></div>
+  <div class="edu-row">
+    <div class="edu-item r d1"><div class="edu-yr">22–23</div><div class="edu-deg">Formation Multimédia & Communication Digitale</div><div class="edu-school">Centre Culturel OUADADA-BENIN</div><span class="edu-badge">Certification professionnelle</span></div>
+    <div class="edu-item r d2"><div class="edu-yr">19–20</div><div class="edu-deg">Master Sciences de l'Éducation / CAPES</div><div class="edu-school">École Normale Supérieure de Porto-Novo<br><small style="font-size:12px;margin-top:4px;display:block">Pédagogie · Psychologie · Gestion de classe</small></div><span class="edu-badge">Master</span></div>
+    <div class="edu-item r d3"><div class="edu-yr">15–16</div><div class="edu-deg">Maîtrise Géographie & Aménagement du Territoire</div><div class="edu-school">Université d'Abomey-Calavi</div><span class="edu-badge">Maîtrise</span></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="r">
+    <div class="a-tag">Témoignages · 08</div>
+    <h2 class="bh">Ce que disent<br><em>mes clients</em></h2>
+    <p class="testi-intro">Des collaborateurs qui ont fait confiance à mon travail, de la conception à la diffusion.</p>
+  </div>
+  <div class="testi-grid r">
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Résultat professionnel dès la première prise. Il comprend l'ADN d'une marque et le traduit en images. Ses vidéos ont <em>transformé notre présence digitale.</em>"</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">RL</div><div><div class="tc-name">Ragid Roméo LOKO</div><div class="tc-role">PDG</div><div class="tc-org">Agence Mille Façons · Porto-Novo</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Il sait se faire oublier sur le terrain pour capturer les instants authentiques, puis livrer un montage qui <em>raconte vraiment l'histoire.</em> Un talent rare au Bénin."</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">AD</div><div><div class="tc-name">Antoine DJOSSA</div><div class="tc-role">Président</div><div class="tc-org">Association ABPEET · Bénin</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Sa maîtrise du storytelling visuel et son <em>instinct pour l'image juste</em> font de lui un vrai partenaire créatif. La collaboration est fluide et stimulante."</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">MC</div><div><div class="tc-name">Christian DJOSSA</div><div class="tc-role">Directeur Artistique</div><div class="tc-org">Passion Culture Art · Bénin</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Son travail sur le logo Bénin Découverte est devenu la signature visuelle de tout notre programme. <em>Créatif, ponctuel, professionnel.</em>"</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">SF</div><div><div class="tc-name">Sènan Firmin AGOSSOU</div><div class="tc-role">Coordinateur Projets</div><div class="tc-org">Tourisme & Culture · Bénin</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Notre documentaire Porto-Nomad avait <em>un rendu digne d'une production internationale.</em> On retravaille avec lui sans hésiter."</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">KA</div><div><div class="tc-name">Kossivi A. DOSSOU</div><div class="tc-role">Directeur du Festival</div><div class="tc-org">Porto-Nomad · Festival Culturel</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="tc-q">"Il a capté l'essence naturelle de ma marque Sènami avec une sensibilité remarquable. Les visuels ont <em>généré des retours positifs immédiats.</em>"</p>
+      <div class="tc-div"></div>
+      <div class="tc-auth"><div class="tc-av">AM</div><div><div class="tc-name">Adélaïde M. HOUNKPATIN</div><div class="tc-role">Fondatrice</div><div class="tc-org">Sènami — Soins Capillaires</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="c-top r">
+    <div>
+      <div class="a-tag">Contact · 09</div>
+      <div class="c-headline">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,1.5vw,18px);letter-spacing:5px;color:var(--w3);display:block;margin-bottom:10px;font-weight:400">Travaillons ensemble</span>
+        <a href="mailto:dedewanou@gmail.com">dedewanou<br>@gmail.com</a>
+      </div>
+    </div>
+    <div>
+      <p class="c-sub">Un projet audiovisuel, une collaboration créative ou simplement une conversation ? Je suis disponible pour discuter de vos besoins.</p>
+      <div class="c-direct">
+        <a href="tel:+2290196106246" class="c-link"><div><span class="c-link-lbl">Téléphone</span>+229 01 96 10 62 46</div></a>
+        <a href="tel:+2290198262942" class="c-link"><div><span class="c-link-lbl">WhatsApp</span>+229 01 98 26 29 42</div></a>
+        <a href="mailto:dedewanou@gmail.com" class="c-link"><div><span class="c-link-lbl">Email</span>dedewanou@gmail.com</div></a>
+      </div>
+    </div>
+  </div>
+  <div class="c-items r">
+    <a href="mailto:dedewanou@gmail.com" class="ci"><div class="ci-lbl">Email</div><div class="ci-val">dedewanou@gmail.com</div></a>
+    <a href="tel:+2290196106246" class="ci"><div class="ci-lbl">Téléphone</div><div class="ci-val">+229 01 96 10 62 46</div></a>
+    <a href="tel:+2290198262942" class="ci"><div class="ci-lbl">WhatsApp</div><div class="ci-val">+229 01 98 26 29 42</div></a>
+    <div class="ci" style="cursor:default"><div class="ci-lbl">Localisation</div><div class="ci-val">Gbodjè, Porto-Novo 🇧🇯</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">FPD</div>
+  <div class="f-copy">© 2025 Finagnon Pascal DEDEWANOU · Porto-Novo, Bénin · Tous droits réservés</div>
+  <ul class="f-nav">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#videos">Portfolio</a></li>
+    <li><a href="#testi">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="javascript:dlPortfolio()">↓ Télécharger</a></li>
+  </ul>
+</footer>
+
+<script>
+/* PRELOADER */
+(function(){
+  document.body.style.overflow='hidden';
+  const pre=document.getElementById('pre');
+  setTimeout(()=>{pre.classList.add('out');document.body.style.overflow='auto';setTimeout(()=>pre.remove(),800)},2400);
+})();
+
+/* CURSOR */
+const vf=document.getElementById('vf');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;vf.style.left=mx+'px';vf.style.top=my+'px';});
+document.querySelectorAll('a,button,.svc,.vc-wrap,.fb-tile,.gfx,.ci,.c-link,.edu-item,.xp-card,.tc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('act'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('act'));
+});
+
+/* PROGRESS + NAV */
+window.addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('stuck',window.scrollY>60);
+});
+
+/* CANVAS PARTICLES */
+(function(){
+  const c=document.getElementById('hc'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  const resize=()=>{W=c.width=window.innerWidth;H=c.height=window.innerHeight;};
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<80;i++) pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,dx:(Math.random()-.5)*.18,dy:(Math.random()-.5)*.18,o:Math.random()*.35+.08});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,45,0,${p.o})`;ctx.fill();p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>W)p.dx*=-1;if(p.y<0||p.y>H)p.dy*=-1;});
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* REVEAL */
+const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target);}});},{threshold:.07,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+/* COUNTERS */
+const co=new IntersectionObserver(e=>{
+  e.forEach(en=>{
+    if(en.isIntersecting){
+      const t=parseInt(en.target.dataset.count);let c=0;const step=t/55;
+      const iv=setInterval(()=>{c=Math.min(c+step,t);en.target.textContent=Math.floor(c)+'+';if(c>=t)clearInterval(iv);},16);
+      co.unobserve(en.target);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+/* SKILL BARS */
+const sko=new IntersectionObserver(e=>{
+  e.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.sk-fill').forEach(b=>b.style.width=b.dataset.w+'%');sko.unobserve(en.target);}});
+},{threshold:.3});
+const sb=document.getElementById('sk-bars');if(sb)sko.observe(sb);
+
+/* DOWNLOAD */
+function dlPortfolio(){
+  const btn=document.getElementById('fdl'),orig=btn.innerHTML;
+  btn.innerHTML='✓ Téléchargé !';btn.style.background='#1c6e3a';
+  const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='portfolio-FPD-finagnon-pascal-dedewanou.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';},2500);
+}
+</script>
+</body>
+</html>
